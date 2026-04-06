@@ -1,0 +1,310 @@
+a:hover, a:focus, a.active {
+  color: #3695eb; }
+[data-class="bg-primary"]:before {
+  background: #3695eb; }
+.email-left-box .intro-title {
+  background: rgba(54, 149, 235, 0.1); }
+  .email-left-box .intro-title i {
+    color: #3695eb; }
+.widget-stat .media .media-body h4 {
+  color: #3695eb !important; }
+.email-right-box .right-box-border {
+  border-right: 2px solid rgba(54, 149, 235, 0.1); }
+.mail-list .list-group-item.active i {
+  color: #3695eb; }
+.single-mail.active {
+  background: #3695eb; }
+.profile-info h4.text-primary {
+  color: #3695eb !important; }
+.profile-tab .nav-item .nav-link:hover, .profile-tab .nav-item .nav-link.active {
+  border-bottom: 0.2px solid #3695eb;
+  color: #3695eb; }
+.amChartsInputField {
+  border: 0;
+  background: #3695eb; }
+.amcharts-period-input,
+.amcharts-period-input-selected {
+  background: #3695eb; }
+.morris-hover {
+  background: #3695eb; }
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: #3695eb; }
+.custom-select:focus {
+  border-color: #3695eb;
+  color: #3695eb; }
+.daterangepicker td.active {
+  background-color: #3695eb; }
+  .daterangepicker td.active:hover {
+    background-color: #3695eb; }
+.daterangepicker button.applyBtn {
+  background-color: #3695eb;
+  border-color: #3695eb; }
+.wizard > .steps li.current a {
+  background-color: #3695eb; }
+.wizard .skip-email a {
+  color: #3695eb; }
+.wizard > .actions li:not(.disabled) a {
+  background-color: #3695eb; }
+.step-form-horizontal .wizard .steps li.done a .number {
+  background: #3695eb; }
+.step-form-horizontal .wizard .steps li.current a .number {
+  color: #3695eb;
+  border-color: #3695eb; }
+.step-form-horizontal .wizard .steps li.disabled a .number {
+  color: #3695eb; }
+.step-form-horizontal .wizard .steps li:not(:last-child)::after {
+  background-color: #3695eb; }
+.is-invalid .input-group-prepend .input-group-text i {
+  color: #7cbaf2; }
+.datamaps-hoverover {
+  color: #3695eb;
+  border: 1px solid rgba(54, 149, 235, 0.3); }
+.jqvmap-zoomin,
+.jqvmap-zoomout {
+  background-color: #3695eb; }
+.table .thead-primary th {
+  background-color: #3695eb; }
+.table.primary-table-bg-hover thead th {
+  background-color: #1f89e9; }
+.table.primary-table-bg-hover tbody tr {
+  background-color: #3695eb; }
+  .table.primary-table-bg-hover tbody tr:hover {
+    background-color: #4da1ed; }
+  .table.primary-table-bg-hover tbody tr:not(:last-child) td, .table.primary-table-bg-hover tbody tr:not(:last-child) th {
+    border-bottom: 1px solid #1f89e9; }
+table.dataTable tr.selected {
+  color: #3695eb; }
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  color: #3695eb !important;
+  background: rgba(54, 149, 235, 0.1); }
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  color: #3695eb !important;
+  background: rgba(54, 149, 235, 0.1); }
+.clipboard-btn:hover {
+  background-color: #3695eb; }
+.cd-h-timeline__dates::before {
+  background: #3695eb; }
+.cd-h-timeline__dates::after {
+  background: #3695eb; }
+.cd-h-timeline__line {
+  background-color: #3695eb; }
+.cd-h-timeline__date:after {
+  border-color: #3a97eb;
+  background-color: #3695eb; }
+.cd-h-timeline__navigation {
+  border-color: #3a97eb; }
+.cd-h-timeline__navigation--inactive:hover {
+  border-color: #3a97eb; }
+.dd-handle {
+  background: #3695eb; }
+.dd-handle:hover {
+  background: #3695eb; }
+.dd3-content:hover {
+  background: #3695eb; }
+.noUi-connect {
+  background-color: #3695eb; }
+  .noUi-connect.c-3-color {
+    background-color: #3695eb; }
+.noUi-horizontal .noUi-handle, .noUi-vertical .noUi-handle {
+  background-color: #3695eb; }
+#slider-toggle.off .noUi-handle {
+  border-color: #3695eb; }
+.pignose-calendar {
+  border-color: #3695eb; }
+  .pignose-calendar .pignose-calendar-top-date {
+    background-color: #3695eb; }
+.pignose-calendar.pignose-calendar-blue .pignose-calendar-body .pignose-calendar-row .pignose-calendar-unit.pignose-calendar-unit-active a {
+  background-color: #3695eb; }
+.bootstrap-tagsinput .tag {
+  background-color: #3695eb; }
+.toast-success {
+  background-color: #3695eb; }
+.twitter-typeahead .tt-menu .tt-suggestion:hover {
+  background-color: #3695eb; }
+.accordion-header-bg .accordion__header--primary {
+  background-color: #3695eb; }
+.alert-primary {
+  background: #aad2f7;
+  border-color: #aad2f7;
+  color: #3695eb; }
+.alert-alt.alert-primary {
+  border-left: 4px solid #3695eb; }
+.alert-alt.alert-primary.solid {
+  border-left: 4px solid #0f5493 !important; }
+.alert.alert-primary.solid {
+  background: #3695eb;
+  border-color: #3695eb; }
+.alert.alert-outline-primary {
+  color: #3695eb;
+  border-color: #3695eb; }
+.badge-outline-primary {
+  border: 1px solid #3695eb;
+  color: #3695eb; }
+.badge-primary {
+  background-color: #3695eb; }
+.page-titles h4 {
+  color: #3695eb; }
+.card-action > a {
+  background: black; }
+.card-action .dropdown {
+  background: black;
+  color: #3695eb; }
+  .card-action .dropdown:hover, .card-action .dropdown:focus {
+    background: black; }
+.card-loader i {
+  background: #1784e6; }
+.dropdown-outline {
+  border: 0.1rem solid #3695eb; }
+.custom-dropdown .dropdown-menu .dropdown-item:hover {
+  color: #3695eb; }
+.card-action .custom-dropdown {
+  background: #c1def9; }
+  .card-action .custom-dropdown.show, .card-action .custom-dropdown:focus, .card-action .custom-dropdown:hover {
+    background: #3695eb; }
+.label-primary {
+  background: #3695eb; }
+.pagination .page-item .page-link:hover {
+  background: #3695eb;
+  border-color: #3695eb; }
+.pagination .page-item.active .page-link {
+  background-color: #3695eb;
+  border-color: #3695eb; }
+.bootstrap-popover-wrapper .bootstrap-popover button:hover,
+.bootstrap-popover-wrapper .bootstrap-popover button:focus {
+  background: #3695eb; }
+.progress-bar {
+  background-color: #3695eb; }
+.progress-bar-primary {
+  background-color: #3695eb; }
+.ribbon__four {
+  background-color: #3695eb; }
+  .ribbon__four:after, .ribbon__four:before {
+    background-color: #93c6f4; }
+.ribbon__five {
+  background-color: #3695eb; }
+  .ribbon__five::before {
+    border-color: transparent transparent #3695eb transparent; }
+.ribbon__six {
+  background-color: #3695eb; }
+.multi-steps > li {
+  color: #3695eb; }
+  .multi-steps > li:after {
+    background-color: #3695eb; }
+  .multi-steps > li.is-active:before {
+    border-color: #3695eb; }
+.timeline-badge.primary {
+  background-color: #3695eb !important; }
+.tooltip-wrapper button:hover {
+  background: #3695eb; }
+.chart_widget_tab_one .nav-link.active {
+  background-color: #3695eb;
+  border: 1px solid #3695eb; }
+  .chart_widget_tab_one .nav-link.active:hover {
+    border: 1px solid #3695eb; }
+.social-icon2 a {
+  border: 0.1rem solid #3695eb; }
+.social-icon2 i {
+  color: #3695eb; }
+.social-icon3 ul li a:hover i {
+  color: #3695eb; }
+.bgl-primary {
+  background: #c1def9;
+  border-color: #c1def9;
+  color: #3695eb; }
+.tdl-holder input[type=checkbox]:checked + i {
+  background: #3695eb; }
+.footer .copyright a {
+  color: #3695eb; }
+.hamburger .line {
+  background: #3695eb; }
+svg.pulse-svg .first-circle, svg.pulse-svg .second-circle, svg.pulse-svg .third-circle {
+  fill: #3695eb; }
+.pulse-css {
+  background: #3695eb; }
+  .pulse-css:after, .pulse-css:before {
+    background-color: #3695eb; }
+.notification_dropdown .dropdown-menu-right .notification_title {
+  background: #3695eb; }
+.header-right .header-profile .dropdown-menu a:hover, .header-right .header-profile .dropdown-menu a:focus, .header-right .header-profile .dropdown-menu a.active {
+  color: #3695eb; }
+.header-right .header-profile .profile_title {
+  background: #3695eb; }
+[data-sidebar-style="full"][data-layout="vertical"] .menu-toggle .nav-header .nav-control .hamburger .line {
+  background-color: #3695eb !important; }
+.deznav .metismenu > li > a svg {
+  color: #3695eb; }
+.deznav .metismenu > li:hover > a, .deznav .metismenu > li:focus > a {
+  color: #3695eb; }
+.deznav .metismenu > li.mm-active > a {
+  color: #3695eb; }
+.deznav .metismenu ul a:hover, .deznav .metismenu ul a:focus, .deznav .metismenu ul a.mm-active {
+  color: #3695eb; }
+@media (min-width: 767px) {
+  [data-sidebar-style="modern"] .deznav .metismenu > li > a:hover > a, [data-sidebar-style="modern"] .deznav .metismenu > li > a:focus > a, [data-sidebar-style="modern"] .deznav .metismenu > li > a:active > a, [data-sidebar-style="modern"] .deznav .metismenu > li > a.mm-active > a {
+    background-color: white; } }
+[data-sidebar-style="overlay"] .nav-header .hamburger.is-active .line {
+  background-color: #3695eb; }
+.nav-user {
+  background: #3695eb; }
+.sidebar-right .sidebar-right .sidebar-right-trigger {
+  color: #3695eb; }
+  .sidebar-right .sidebar-right .sidebar-right-trigger:hover {
+    color: #3695eb; }
+[data-theme-version="dark"] .pagination .page-item .page-link:hover {
+  background: #3695eb;
+  border-color: #3695eb; }
+[data-theme-version="dark"] .pagination .page-item.active .page-link {
+  background: #3695eb;
+  border-color: #3695eb; }
+[data-theme-version="dark"] .header-left input:focus {
+  border-color: #3695eb; }
+[data-theme-version="dark"] .loader__bar {
+  background: #3695eb; }
+[data-theme-version="dark"] .loader__ball {
+  background: #3695eb; }
+[data-theme-version="transparent"] .header-left input:focus {
+  border-color: #3695eb; }
+.new-arrival-content .price {
+  color: #3695eb; }
+.chart-link a i.text-primary {
+  color: #3695eb; }
+#user-activity .nav-tabs .nav-link.active {
+  background: #3695eb;
+  border-color: #3695eb; }
+span#counter {
+  color: #3695eb; }
+.welcome-content:after {
+  background: #3695eb; }
+.timeline-badge {
+  background-color: #3695eb; }
+.page-timeline .timeline-workplan.page-timeline .timeline .timeline-badge:after {
+  background-color: rgba(54, 149, 235, 0.4); }
+.sk-three-bounce .sk-child {
+  background-color: #3695eb; }
+.dropdown-item.active,
+.dropdown-item:active {
+  color: #fff;
+  background-color: #3695eb; }
+.overlay-box:after {
+  background: #3695eb; }
+.btn-primary {
+  background-color: #3695eb;
+  border-color: #3695eb; }
+.bg-primary {
+  background: #3695eb !important; }
+.text-primary {
+  color: #3695eb !important; }
+.btn-primary:not(:disabled):not(.disabled):active, .btn-primary:not(:disabled):not(.disabled).active, .show > .btn-primary.dropdown-toggle{
+    background-color: #2585db;
+    border-color: #2585db;
+}
+.btn-primary:hover {
+    background-color: #2585db;
+    border-color: #2585db;
+}
+.btn-outline-primary {
+  color: #3695eb;
+  border-color: #3695eb; }
+.btn-outline-primary:hover {
+  background-color: #3695eb;
+  border-color: #3695eb; }

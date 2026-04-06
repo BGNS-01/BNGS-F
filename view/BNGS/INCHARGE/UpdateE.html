@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BNGS - Edición Evaluación </title>
+    <!-- Favicon icon -->
+    <!-- JQuery -->
+    <script src="/node_modules/jquery/dist/jquery.min.js"></script>
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.png">
+    <!-- Custom Stylesheet -->
+    <link href="/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <!-- SweetAlert -->
+    <script src="/node_modules/sweetalert/dist/sweetalert.min.js"></script>
+    <!-- Datatable -->
+    <script src="/node_modules/DataTables/datatables.min.js" defer></script>
+    <script src="/node_modules/DataTables-1.12.1/js/dataTables.dataTables.min.js"></script>
+    <script src="/node_modules/DataTables-1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/node_modules/DataTables-1.12.1/css/dataTables.bootstrap4.min.css">
+    <!-- Axios -->
+    <script src="/node_modules/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <style>
+        textarea {
+            width: 100%;
+            height: 90px;
+        }
+
+        input {
+            width: 50%;
+        }
+
+        th {
+            text-align: center;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <div id="preloader">
+        <div class="sk-three-bounce">
+            <div class="sk-child sk-bounce1"></div>
+            <div class="sk-child sk-bounce2"></div>
+            <div class="sk-child sk-bounce3"></div>
+        </div>
+    </div>
+
+    <div id="main-wrapper">
+        <!-- Encabezado -->
+        <div class="nav-header">
+            <a href="/index.html" class="brand-logo">
+                <img class="brand-title" src="/images/logo bn.png" alt="">
+
+            </a>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <nav class="navbar navbar-expand">
+                    <div class="collapse navbar-collapse justify-content-between">
+                        <div class="header-left">
+                            <ul class="navbar-nav header-right">
+                                <li class="nav-item dropdown notification_dropdown">
+                                    <a class="nav-link bell ai-icon" href="#" role="button" data-toggle="dropdown">
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <ul class="navbar-nav header-right">
+                            <li class="nav-item dropdown header-profile">
+                                <a class="nav-link" href="#" role="button" data-toggle="dropdown">
+                                    <svg id="icon-user1" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" style="color: white;">
+                                        </path>
+                                        <circle cx="12" cy="7" r="4" style="color: white;"></circle>
+                                    </svg><label style="color: white;" id="InitialNoti">EB</label>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item ai-icon">
+                                        <svg id="icon-user1" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2">
+                                            </path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                        <span class="ml-2" id="UserNoti"></span>
+                                    </a>
+
+                                    <button onclick="cerrarSesion()" class="dropdown-item ai-icon">
+                                        <svg id="icon-logout" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="feather feather-log-out">
+                                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4">
+                                            </path>
+                                            <polyline points="16 17 21 12 16 7"></polyline>
+                                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                                        </svg>
+                                        <span class="ml-2">Salir </span>
+                                    </button>
+
+                                </div>
+                            </li>
+                        </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Menú -->
+        <div class="deznav">
+            <div class="deznav-scroll mm-active ps">
+                <ul class="metismenu mm-show" id="menu">
+                    <li class="nav-label first">Encargados</li>
+                    <li>
+                        <a href="/index.html" aria-expanded="false">
+                            <svg id="icon-home" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="feather feather-home">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            <span class="nav-text">Inicio</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/view/BNGS/CC/Entry/Received.html" aria-expanded="false" target="_blank">
+
+                            <svg id="icon-forms" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                                    style="stroke-dasharray: 66, 86; stroke-dashoffset: 0;"></path>
+                                <path d="M14,2L14,8L20,8" style="stroke-dasharray: 12, 32; stroke-dashoffset: 0;">
+                                </path>
+                                <path d="M16,13L8,13" style="stroke-dasharray: 8, 28; stroke-dashoffset: 0;"></path>
+                                <path d="M16,17L8,17" style="stroke-dasharray: 8, 28; stroke-dashoffset: 0;"></path>
+                                <path d="M10,9L9,9L8,9" style="stroke-dasharray: 2, 22; stroke-dashoffset: 0;"></path>
+                            </svg>
+                            <span class="nav-text">Correo</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./Assistance.html" aria-expanded="false">
+                            <svg id="icon-apps" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="feather feather-users">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span class="nav-text">Asistencia</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./ControlAssistance.html" aria-expanded="false" id="ControlAssistance">
+                            <svg id="icon-apps" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="feather feather-users">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span class="nav-text">Control de Asistencia</span>
+                        </a>
+                    </li>
+
+                    <li><a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
+                            <svg id="icon-apps" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="feather feather-users">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span class="nav-text">Evaluación</span>
+                        </a>
+
+                        <ul aria-expanded="false">
+                            <li><a href="./EvDependency.html">Recepción y Creación</a>
+                            </li>
+                            <li><a href="./TrackingE.html">Busqueda e Historial</a></li>
+                            <li><a href="./ManualEv.html">Manual</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contenido -->
+        <div class="content-body">
+
+            <!-- row -->
+            <div class="container-fluid">
+                <div class="row page-titles mx-0">
+                    <div class="col-sm-12 p-md-0">
+                        <div class="welcome-text text-center">
+                            <h4 id="Group">Formulario para Acuerdo de Desempeño Grupo Ocupacional </h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+                        <ol class="breadcrumb">
+                        </ol>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-4 col-lg-4 col-xxl-4 col-md-6">
+                        <div class="card text-white bg-primary">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between"><span
+                                        class="mb-0">Institución :</span><strong>Ministerio de Administración
+                                        Pública (MAP)</strong>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between"><span class="mb-0">Periodo a
+                                        Evaluar :</span><input type="number" id="Year" placeholder="Año"> </li>
+                                <li class="list-group-item d-flex justify-content-between"><span class="mb-0">Unidad
+                                        Organizativa :</span><strong id="DepartamentName"></strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-4 col-xxl-4 col-md-6">
+                        <div class="card text-white bg-warning text-black">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between"><span class="mb-0">Datos
+                                        Servidor/a Evaluado/a</span></li>
+                                <li class="list-group-item d-flex justify-content-between"><span class="mb-0">Nombre
+                                        :</span><strong id="EmployedName"></strong></li>
+                                <li class="list-group-item d-flex justify-content-between"><span class="mb-0">Cargo
+                                        Actual :</span><strong id="EmployedPosition"> </strong></li>
+                                <li class="list-group-item d-flex justify-content-between"><span class="mb-0">Valor del
+                                        Componente LOGRO DE METAS :</span><strong id="GroupOcupational"> </strong></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-4 col-xxl-4 col-md-6">
+                        <div class="card text-white bg-primary">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between"><span class="mb-0">Datos
+                                        Supervisor/a inmediato y/o Evaluador/a </span></li>
+                                <li class="list-group-item d-flex justify-content-between"><span class="mb-0">Nombre
+                                        :</span><strong id="Dr_Employed"></strong></li>
+                                <li class="list-group-item d-flex justify-content-between"><span class="mb-0">Cargo
+                                        Actual :</span><strong id="Dr_Position"></strong></li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="col-lg-6">
+                                    <h4 class="card-title">SISTEMA DE EVALUACIÓN DEL DESEMPEÑO LABORAL</h4>
+                                </div>
+                                <div class="col-lg-5">
+                                    <button onclick="addGoal()" type="button" class="btn btn-rounded btn-primary"
+                                        aling="right">Agregar Meta
+                                        +</button>
+                                </div>
+
+                                <div class="col-lg-4">
+
+                                    <button onclick="deleteGoal()" id="deleteG" type="button"
+                                        class="btn btn-rounded btn-danger" aling="right">Eliminar Meta X</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-warning alert-dismissible fade show" id="alertObservation"
+                                    hidden>
+
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-responsive-sm" id="table">
+                                        <thead class="thead-primary" style="text-align: center !important;
+                                        margin: auto !important;">
+                                            <tr>
+                                                <th>No.
+                                                    <p><br></p>
+                                                </th>
+                                                <th style="width: 28%;">Metas del (de la ) Servidor(a)
+                                                    <p>¿Qué Tengo que lograr?¿Cuánto tengo que lograr? ¿Cuándo tengo qué
+                                                        Lograrlo y con cúales características de calidad?</p>
+                                                </th>
+                                                <th style="width: 10%;">Ponderación Metas
+                                                    <p><br></p>
+                                                </th>
+                                                <th>Medios de Verificación y Evidencias
+                                                    <p><br></p>
+                                                </th>
+                                                <th style="width: 10%;">Calificación Otorgada
+                                                    <p><br></p>
+                                                </th>
+                                                <th>Observaciones
+                                                    <p><br></p>
+
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbody" style="text-align: center !important;
+                                        margin: auto !important;">
+
+                                        </tbody>
+                                        <thead class="thead-primary">
+                                            <tr>
+                                                <th></th>
+                                                <th>Sumatoria</th>
+                                                <th id="Total">0</th>
+                                                <th>Sumatoria</th>
+                                                <th id="CalificationTotal">0</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </div>
+                                <div class="text-right pt-6">
+                                    <button type="button" class="btn btn-rounded btn-success" aling="right"
+                                        onclick="update()">Guardar
+                                        Formulario</button>
+                                    <button type="button" class="btn btn-rounded btn-info" aling="right"
+                                        onclick="send()">Enviar
+                                        Evaluación</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="copyright">
+                <p>Copyright © Bienes Nacionales 2023 - E. Bautista
+                </p>
+            </div>
+        </div>
+
+
+
+    </div>
+    <!-- Required vendors -->
+    <script src="/program/js/general/url.js"></script>
+    <script src="/program/js/general/cerrarSesion.js"></script>
+    <script src="/program/js/general/general.js"></script>
+    <script src="/program/js/BNGS/RRHH/evaluation/general.js"></script>
+    <script src="/program/security/BNGS/INCHARGE/sEvaluation.js"></script>
+    <script src="/program/js/BNGS/RRHH/evaluation/updateE.js"></script>
+
+    <!-- Required vendors -->
+    <script src="/vendor/global/global.min.js"></script>
+    <script src="/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+    <script src="/js/custom.min.js"></script>
+
+    <!-- Vectormap -->
+    <script src="/vendor/jqvmap/js/jquery.vmap.min.js"></script>
+    <script src="/vendor/jqvmap/js/jquery.vmap.world.js"></script>
+
+    <!-- chart js -->
+    <script src="/vendor/circle-progress/circle-progress.min.js"></script>
+    <script src="/vendor/chart.js/Chart.bundle.min.js"></script>
+
+    <!--  flot-chart js -->
+    <script src="/vendor/flot/jquery.flot.js"></script>
+    <script src="/vendor/flot/jquery.flot.resize.js"></script>
+
+    <!-- Chartist -->
+    <script src="/vendor/chartist/js/chartist.min.js"></script>
+    <script src="/vendor/chartist-plugin-tooltips/js/chartist-plugin-tooltip.min.js"></script>
+
+    <!-- Demo scripts -->
+    <script src="/js/dashboard/dashboard-5.js"></script>
+
+    <!-- Fullcalendar scripts -->
+    <script src="/vendor/jqueryui/js/jquery-ui.min.js"></script>
+    <script src="/vendor/moment/moment.min.js"></script>
+    <script src="/vendor/fullcalendar/js/fullcalendar.min.js"></script>
+    <script src="/js/plugins-init/fullcalendar-init.js"></script>
+
+    <!-- Svganimation scripts -->
+    <script src="/vendor/svganimation/vivus.min.js"></script>
+    <script src="/vendor/svganimation/svg.animation.js"></script>
+
+
+</body>
+
+</html>

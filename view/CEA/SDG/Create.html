@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <title> Arrendamiento - Entrada | CEA </title>
+      <!-- JQuery -->
+      <script src="/node_modules/jquery/dist/jquery.min.js"></script>
+      <!-- Favicon icon -->
+      <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.png">
+      <!-- jsPDF library -->
+      <script src="/node_modules/jsPDF-1.3.2/dist/jspdf.min.js"></script>
+      <!-- Custom Stylesheet -->
+      <link href="/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet">
+      <link href="/css/style.css" rel="stylesheet">
+      <!-- SweetAlert -->
+      <script src="/node_modules/sweetalert/dist/sweetalert.min.js"></script>
+      <!-- Datatable -->
+      <script src="/node_modules/DataTables/datatables.min.js" defer></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.6/jspdf.plugin.autotable.min.js"></script>
+      <!-- bootstrap4 Datatable -->
+      <link rel="stylesheet" type="text/css"
+            href="/node_modules/DataTables/DataTables-1.11.3/css/dataTables.bootstrap4.min.css">
+      <!-- Axios -->
+      <script src="/node_modules/axios/dist/axios.min.js"></script>
+      <style>
+            .labelColor {
+                  color: #ed1d24;
+            }
+
+            .centerTa {
+                  text-align: center;
+            }
+
+            .d-block {
+                  width: 100%;
+                  height: 100%;
+                  margin-left: 10%;
+            }
+
+            .upload-container {
+                  position: relative
+            }
+
+            .upload-container input {
+                  border: 1px solid #92b0b3;
+                  background: #f1f1f1;
+                  outline: 2px dashed #92b0b3;
+                  outline-offset: -10px;
+                  padding: 10% 0 5% 6%;
+                  text-align: center !important;
+                  width: 100%
+            }
+
+            .upload-container input:hover {
+                  background: #ddd
+            }
+
+            .upload-container:before {
+                  position: absolute;
+                  bottom: 50%;
+                  left: 8%;
+                  text-align: center !important;
+                  content: " Arrastre los archivos aquí. ";
+                  color: #3f8188;
+                  font-weight: 900
+            }
+
+            .upload-btn {
+                  margin-left: 30%;
+                  padding: 7% 20%
+            }
+      </style>
+</head>
+
+<body>
+
+      <div id="preloader">
+            <div class="sk-three-bounce">
+                  <div class="sk-child sk-bounce1"></div>
+                  <div class="sk-child sk-bounce2"></div>
+                  <div class="sk-child sk-bounce3"></div>
+            </div>
+      </div>
+
+      <div id="main-wrapper">
+
+            <!-- Encabezado -->
+            <div class="nav-header">
+                  <a href="/index.html" class="brand-logo">
+                        <img class="brand-title" src="/images/logo bn.png" alt="">
+
+                  </a>
+            </div>
+
+            <!-- Header -->
+            <div class="header">
+                  <div class="header-content">
+                        <nav class="navbar navbar-expand">
+                              <div class="collapse navbar-collapse justify-content-between">
+                                    <div class="header-left">
+                                          <ul class="navbar-nav header-right">
+                                                <li class="nav-item dropdown notification_dropdown">
+                                                      <a class="nav-link bell ai-icon" href="#" role="button"
+                                                            data-toggle="dropdown">
+                                                      </a>
+                                                </li>
+                                          </ul>
+                                    </div>
+                                    <ul class="navbar-nav header-right">
+                                          <li class="nav-item dropdown header-profile">
+
+                                                <button class="alert alert-danger alert-dismissible fade show"
+                                                      id="alertObservation" onclick="alertOb()">
+                                                      Vencidas 0
+                                                </button>
+                                          </li>
+                                          <li class="nav-item dropdown header-profile">
+                                                <a class="nav-link" href="#" role="button" data-toggle="dropdown">
+                                                      <svg id="icon-user1" xmlns="http://www.w3.org/2000/svg" width="18"
+                                                            height="18" viewBox="0 0 24 24" fill="none"
+                                                            stroke="currentColor" stroke-width="2"
+                                                            stroke-linecap="round" stroke-linejoin="round"
+                                                            class="feather feather-user">
+                                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+                                                                  style="color: white;">
+                                                            </path>
+                                                            <circle cx="12" cy="7" r="4" style="color: white;"></circle>
+                                                      </svg><label style="color: white;" id="InitialNoti">EB</label>
+                                                </a>
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                      <a class="dropdown-item ai-icon">
+                                                            <svg id="icon-user1" xmlns="http://www.w3.org/2000/svg"
+                                                                  width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                                  stroke="currentColor" stroke-width="2"
+                                                                  stroke-linecap="round" stroke-linejoin="round"
+                                                                  class="feather feather-user">
+                                                                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2">
+                                                                  </path>
+                                                                  <circle cx="12" cy="7" r="4"></circle>
+                                                            </svg>
+                                                            <span class="ml-2" id="UserNoti"></span>
+                                                      </a>
+
+                                                      <button onclick="cerrarSesion()" class="dropdown-item ai-icon">
+                                                            <svg id="icon-logout" xmlns="http://www.w3.org/2000/svg"
+                                                                  width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                                  stroke="currentColor" stroke-width="2"
+                                                                  stroke-linecap="round" stroke-linejoin="round"
+                                                                  class="feather feather-log-out">
+                                                                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4">
+                                                                  </path>
+                                                                  <polyline points="16 17 21 12 16 7"></polyline>
+                                                                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                                                            </svg>
+                                                            <span class="ml-2">Salir </span>
+                                                      </button>
+
+                                                </div>
+                                          </li>
+                                    </ul>
+                        </nav>
+                  </div>
+            </div>
+
+            <!-- Menú -->
+            <div class="deznav">
+                  <div class="deznav-scroll mm-active ps">
+                        <ul class="metismenu mm-show" id="menu">
+                              <li><a class="ai-icon" href="index.html" aria-expanded="false">
+                                          <svg id="icon-home" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-home">
+                                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                          </svg>
+                                          <span class="nav-text">Inicio</span>
+                                    </a>
+                              </li>
+                              <li class="nav-label first">Arrendamiento</li>
+                              <li>
+                                    <a class="has-arrow ai-icon" href="javascript:void()" aria-expanded="false">
+                                          <svg id="icon-apps" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-users">
+                                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="9" cy="7" r="4"></circle>
+                                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                          </svg>
+                                          <span class="nav-text">Arrendamiento</span>
+                                    </a>
+                                    <ul aria-expanded="false">
+                                          <li><a href="./Create.html">Entrada</a></li>
+                                          <li><a href="./List.html">Listado </a></li>
+                                          <li><a href="./Tracking.html">Correos Enviados </a></li>
+                                          <li><a href="./Manual.html">Manual de Usuario </a></li>
+
+                                    </ul>
+                              </li>
+                        </ul>
+                  </div>
+            </div>
+
+            <!-- Contenido de Body -->
+            <div class="content-body">
+                  <div class="container-fluid">
+
+                        <!-- Titulo de Pagina -->
+                        <div class="row page-titles mx-0">
+                              <div class="col-sm-6 p-md-0">
+                                    <div class="welcome-text">
+                                          <h4>Entrada de Datos</h4>
+                                          <span class="ml-1">Consejo Estatal del Azúcar </span>
+                                    </div>
+                              </div>
+                              <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+                              </div>
+                        </div>
+
+
+                        <!-- Titulo de Pagina -->
+                        <div class="row page-titles mx-0">
+                              <div class="col-sm-6 p-md-0">
+                                    <div class="welcome-text">
+                                          <h4>Informaciones del Arrendatario/Arrendador</h4>
+                                          <span class="ml-1">Consejo Estatal del Azúcar </span>
+                                    </div>
+                              </div>
+                              <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+                              </div>
+                        </div>
+                        <!-- Formulario -->
+                        <div class="form-row">
+
+                              <div class="col-xl-12 col-xxl-12 col-lg-6">
+                                    <div class="card">
+
+                                          <div class="card-body">
+                                                <div class="basic-form">
+                                                      <form>
+                                                            <div class="form-row">
+                                                                  <div class="form-group col-md-6">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Cedula</label>
+                                                                        <div class="form-group">
+                                                                              <input type="text" class="form-control"
+                                                                                    id="Identity"
+                                                                                    placeholder="No. de Cédula sin guiones"
+                                                                                    onkeyup="CardIdentity()">
+                                                                        </div>
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-6">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Nombre del Arrendatario</label>
+                                                                        <div class="form-group">
+                                                                              <input type="text" class="form-control"
+                                                                                    id="Tenant"
+                                                                                    placeholder="Ingrese el Nombre"
+                                                                                    readonly>
+                                                                        </div>
+
+                                                                  </div>
+
+                                                                  <div class="form-group col-md-6">
+                                                                        <label>No. de Télefono</label>
+                                                                        <input type="number" class="form-control"
+                                                                              id="Phone" placeholder="Télefono">
+                                                                  </div>
+
+                                                                  <div class="form-group col-md-6">
+                                                                        <label>Representante</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="Representative"
+                                                                              placeholder="Nombre del Representante">
+
+                                                                  </div>
+
+                                                                  <div class="form-group col-md-12">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Arrendador</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="Landlord"
+                                                                              placeholder="Nombre del Arrendador">
+
+                                                                  </div>
+                                                            </div>
+                                                      </form>
+
+                                                </div>
+                                          </div>
+                                    </div>
+                              </div>
+
+                        </div>
+
+                        <!-- Titulo de Pagina -->
+                        <div class="row page-titles mx-0">
+                              <div class="col-sm-6 p-md-0">
+                                    <div class="welcome-text">
+                                          <h4>Informaciones del Terreno</h4>
+                                          <span class="ml-1">Consejo Estatal del Azúcar </span>
+                                    </div>
+                              </div>
+                              <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+                              </div>
+                        </div>
+                        <!-- Formulario -->
+                        <div class="form-row">
+
+                              <div class="col-xl-12 col-xxl-12 col-lg-6">
+                                    <div class="card">
+
+                                          <div class="card-body">
+                                                <div class="basic-form">
+                                                      <form>
+                                                            <div class="form-row">
+                                                                  <div class="form-group col-md-4">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Tipo de Terreno</label>
+                                                                        <div class="form-group">
+                                                                              <select class="form-control" id="Type">
+                                                                                    <option value=""> Seleccione el
+                                                                                          Terreno</option>
+                                                                                    <option value="Minas"> Minas
+                                                                                    </option>
+                                                                                    <option value="Ingenio"> Ingenio
+                                                                                    </option>
+                                                                              </select>
+                                                                        </div>
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Ficha</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="Card" placeholder="No. de Ficha">
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Proyecto</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="NameProject"
+                                                                              placeholder="Nombre del Proyecto">
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4" id="MaterialTypeDIV">
+                                                                        <label>Tipo de Material</label>
+                                                                        <div class="form-group">
+                                                                              <input type="text" class="form-control"
+                                                                                    id="MaterialType"
+                                                                                    placeholder="Tipo de Material">
+                                                                        </div>
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label>Región</label>
+                                                                        <div class="form-group">
+                                                                              <div class="form-group">
+                                                                                    <select class="form-control"
+                                                                                          id="Region">
+                                                                                          <option value="">Seleccione la
+                                                                                                Región
+                                                                                          </option>
+                                                                                          <option value="Norte">Norte
+                                                                                          </option>
+                                                                                          <option value="Noroeste ">
+                                                                                                Noroeste
+                                                                                          </option>
+                                                                                          <option value="Noreste ">
+                                                                                                Noreste
+                                                                                          </option>
+                                                                                          <option value="Sur">Sur
+                                                                                          </option>
+                                                                                          <option value="Suroeste ">
+                                                                                                Suroeste
+                                                                                          </option>
+                                                                                          <option value="Sureste ">
+                                                                                                Sureste
+                                                                                          </option>
+                                                                                          <option value="Oeste">Oeste
+                                                                                          </option>
+                                                                                          <option value="Este">Este
+                                                                                          </option>
+                                                                                    </select>
+                                                                              </div>
+
+                                                                        </div>
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label>Provincia</label>
+                                                                        <div class="form-group">
+                                                                              <select class="form-control"
+                                                                                    id="ProvinceID">
+                                                                                    <option value="0">
+                                                                                          Selecciona la Provincia
+                                                                                    </option>
+                                                                              </select>
+                                                                        </div>
+
+                                                                  </div>
+
+                                                                  <div class="form-group col-md-4">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Dirección</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="Address" placeholder="Dirección">
+
+                                                                  </div>
+
+                                                                  <div class="form-group col-md-4">
+                                                                        <label>Area</label>
+                                                                        <input type="number" class="form-control"
+                                                                              id="Area" placeholder="No. de Area">
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label>Unidad de Medida</label>
+                                                                        <div class="form-group">
+                                                                              <select class="form-control" id="Unit">
+                                                                                    <option value="">Seleccione la
+                                                                                          Unidad</option>
+                                                                              </select>
+                                                                        </div>
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label>Clasificación</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="Classification"
+                                                                              placeholder="Clasificación del Terreno">
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label>Parcela</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="Parcel" placeholder="No. de Parcela">
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label>Distrito Catastral</label>
+                                                                        <input type="text" class="form-control" id="DC"
+                                                                              placeholder="No. de DC">
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label>Observaciones</label>
+                                                                        <textarea type="text" class="form-control"
+                                                                              id="Observations"></textarea>
+                                                                  </div>
+                                                            </div>
+                                                      </form>
+
+                                                </div>
+                                          </div>
+                                    </div>
+                              </div>
+
+                        </div>
+                        <!-- Titulo de Pagina -->
+                        <div class="row page-titles mx-0">
+                              <div class="col-sm-6 p-md-0">
+                                    <div class="welcome-text">
+                                          <h4>Información Fechas y Costos</h4>
+                                          <span class="ml-1">Consejo Estatal del Azúcar </span>
+                                    </div>
+                              </div>
+                              <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+                              </div>
+                        </div>
+
+                        <!-- Formulario -->
+                        <div class="form-row">
+
+                              <div class="col-xl-12 col-xxl-12 col-lg-6">
+                                    <div class="card">
+
+                                          <div class="card-body">
+                                                <div class="basic-form">
+                                                      <form>
+                                                            <div class="form-row">
+                                                                  <div class="form-group col-md-2">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Fecha de Contrato</label>
+                                                                        <input type="date" class="form-control"
+                                                                              id="DateEntry"
+                                                                              onkeyup="DateExpirationTime()">
+                                                                  </div>
+                                                                  <div class="form-group col-md-2">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Tiempo</label>
+                                                                        <input type="number" class="form-control"
+                                                                              id="Time" placeholder="Tiempo en años "
+                                                                              onkeyup="DateExpirationTime()">
+                                                                  </div>
+
+                                                                  <div class="form-group col-md-2">
+                                                                        <label>Fecha de Vencimiento</label>
+                                                                        <input type="date" class="form-control"
+                                                                              id="DateExpiration" readonly>
+
+                                                                  </div>
+
+                                                                  <div class="form-group col-md-2">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Tiempo</label>
+                                                                        <select class="form-control"
+                                                                              id="TimeDateExpiration">
+                                                                              <option value="">Seleccione el tiempo
+                                                                              </option>
+                                                                              <option value="Mensual"> Mensual
+                                                                              </option>
+                                                                              <option value="Anual">Anual</option>
+                                                                        </select>
+
+                                                                  </div>
+
+
+                                                                  <div class="form-group col-md-4" >
+                                                                        <label>Estado</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="Status" placeholder="Cargará automaticamente" readonly>
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-2">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Valor del Arrendamiento</label>
+                                                                        <input type="number" class="form-control"
+                                                                              id="ValueArr"
+                                                                              placeholder="Valor del Arrendamiento Anual">
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-2">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Tiempo</label>
+                                                                        <select class="form-control" id="TimeValueArr">
+                                                                              <option value="">Seleccione el tiempo
+                                                                              </option>
+                                                                              <option value="Mensual"> Mensual
+                                                                              </option>
+                                                                              <option value="Anual">Anual</option>
+                                                                        </select>
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Valor por Unidad</label>
+                                                                        <input type="number" class="form-control"
+                                                                              id="ValueUnit"
+                                                                              placeholder="Valor del Unidad Anual">
+                                                                  </div>
+                                                                  <div class="form-group col-md-4">
+                                                                        <label class="labelColor">*</label>
+                                                                        <label>Moneda</label>
+                                                                        <select class="form-control" id="Currency">
+                                                                              <option value="">Seleccione la
+                                                                                    Unidad</option>
+                                                                              <option value="RD"> RD - Pesos Dominicanos
+                                                                              </option>
+                                                                              <option value="USD">USD - Dolares</option>
+                                                                              <option value="EUR">EUR - Euros </option>
+                                                                        </select>
+
+                                                                  </div>
+                                                                  <div class="form-group col-md-4"
+                                                                        id="ExtractionPriceDIV">
+                                                                        <label>Precio de Extracción</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="ExtractionPrice"
+                                                                              placeholder="Precio de Extracción">
+
+                                                                  </div>
+
+                                                                  <div class="form-group col-md-4"
+                                                                        id="ExtractionPrice3DIV">
+                                                                        <label>Precio por Metros Cubicos</label>
+                                                                        <input type="text" class="form-control"
+                                                                              id="ExtractionPrice3"
+                                                                              placeholder="Precio por Metros Cubicos">
+                                                                  </div>
+                                                            </div>
+                                                      </form>
+
+                                                </div>
+                                          </div>
+                                    </div>
+                              </div>
+
+                        </div>
+
+                        <!-- Titulo de Pagina -->
+                        <div class="row page-titles mx-0">
+                              <div class="col-sm-6 p-md-0">
+                                    <div class="welcome-text">
+                                          <h4>Agregar Documentos/Imagenes</h4>
+                                          <span class="ml-1">Consejo Estatal del Azúcar </span>
+                                    </div>
+                              </div>
+                              <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+                              </div>
+                        </div>
+
+                        <!-- Formulario -->
+                        <div class="form-row">
+
+                              <div class="col-xl-12 col-xxl-12 col-lg-6">
+                                    <div class="card">
+
+                                          <div class="card-body">
+                                                <div class="basic-form">
+                                                      <form>
+                                                            <div class="form-row">
+                                                                  <div class="form-group col-md-12">
+                                                                        <label>Selecciona las imagenes/archivos</label>
+                                                                        <div class="upload-container">
+                                                                              <input type="file" id="file_upload"
+                                                                                    multiple />
+                                                                        </div>
+                                                                  </div>
+                                                            </div>
+                                                      </form>
+
+                                                      <!-- Boton de Guardar -->
+                                                      <div class="text-right pt-6">
+                                                            <button type="submit" class="btn btn-primary" aling="right"
+                                                                  onclick="save()">Guardar</button>
+                                                      </div>
+                                                </div>
+                                          </div>
+                                    </div>
+                              </div>
+
+                        </div>
+                  </div>
+            </div>
+
+            <!-- Footer de la Pagina -->
+            <div class="footer">
+                  <div class="copyright">
+                        <p>Copyright ©Bienes Nacionales 2023 - E. Bautista</p>
+                  </div>
+            </div>
+      </div>
+
+      <!-- Required vendors -->
+      <script src="/program/js/general/url.js"></script>
+      <script src="/program/js/general/cerrarSesion.js"></script>
+      <script src="/program/security/CEA/SDG/security.js"></script>
+      <script src="/program/js/general/general.js"></script>
+      <script src="/program/js/CEA/SDG/general.js"></script>
+      <script src="/program/js/CEA/SDG/create.js"></script>
+
+      <!-- Required vendors -->
+      <script src="/vendor/global/global.min.js"></script>
+      <script src="/vendor/bootstrap-select/dist/js/bootstrap-select.min.js"></script>
+      <script src="/js/custom.min.js"></script>
+
+      <!-- Vectormap -->
+      <script src="/vendor/jqvmap/js/jquery.vmap.min.js"></script>
+      <script src="/vendor/jqvmap/js/jquery.vmap.world.js"></script>
+
+      <!-- chart js -->
+      <script src="/vendor/circle-progress/circle-progress.min.js"></script>
+      <script src="/vendor/chart.js/Chart.bundle.min.js"></script>
+
+      <!--  flot-chart js -->
+      <script src="/vendor/flot/jquery.flot.js"></script>
+      <script src="/vendor/flot/jquery.flot.resize.js"></script>
+
+      <!-- Chartist -->
+      <script src="/vendor/chartist/js/chartist.min.js"></script>
+      <script src="/vendor/chartist-plugin-tooltips/js/chartist-plugin-tooltip.min.js"></script>
+
+      <!-- Demo scripts -->
+      <script src="/js/dashboard/dashboard-5.js"></script>
+
+      <!-- Fullcalendar scripts -->
+      <script src="/vendor/jqueryui/js/jquery-ui.min.js"></script>
+      <script src="/vendor/moment/moment.min.js"></script>
+      <script src="/vendor/fullcalendar/js/fullcalendar.min.js"></script>
+      <script src="/js/plugins-init/fullcalendar-init.js"></script>
+
+      <!-- Svganimation scripts -->
+      <script src="/vendor/svganimation/vivus.min.js"></script>
+      <script src="/vendor/svganimation/svg.animation.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+switch (user) {
+    case user = null:
+          window.location.replace('index.html')
+          break;
+    default:
+            document.getElementById('manual').src = '/program/manuales/MU-VIATICO.pdf'
+          break;
+}
