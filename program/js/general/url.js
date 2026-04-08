@@ -1,6 +1,6 @@
 /* Variable GLobal Url */
 /* var url = 'http://bngs:54398/api'; */
-var url = 'https://66p3hz5m-54398.use2.devtunnels.ms/api'; 
+var url = 'http://localhost:54398/api'; 
 var user = localStorage.getItem('User')
 userConfiguration()
 var userConfirm = document.getElementById('UserNoti').innerHTML.replace("Usuario: ", "")

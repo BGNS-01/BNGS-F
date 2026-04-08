@@ -176,6 +176,68 @@ switch (user) {
                         });
             }
 
+                                   const fileInput = document.getElementById('fileInput');
+                                     const preview = document.getElementById('preview');
+
+                        fileInput.addEventListener('change', () => {
+                        preview.innerHTML = ''; // limpiar previsualización
+                        const file = fileInput.files[0];
+                        if (!file) return;
+
+                        const fileType = file.type;
+                        const fileURL = URL.createObjectURL(file);
+
+                        // Contenedor del elemento
+                        const container = document.createElement('div');
+                        container.style.display = 'flex';
+                        container.style.alignItems = 'center';
+                        container.style.gap = '10px';
+                        container.style.marginTop = '10px';
+
+                        // Previsualización
+                        if (fileType.startsWith('image/')) {
+                              const img = document.createElement('img');
+                              img.src = fileURL;
+                              img.style.maxWidth = '200px';
+                              img.style.maxHeight = '200px';
+                              container.appendChild(img);
+                        } else {
+                              const icon = document.createElement('span');
+                              icon.textContent = '📄';
+                              icon.style.fontSize = '32px';
+                              container.appendChild(icon);
+                        }
+
+                        // Nombre del archivo
+                        const name = document.createElement('span');
+                        name.textContent = file.name;
+                        name.style.flex = '1';
+                        container.appendChild(name);
+
+                        // Botón descargar
+                        const downloadBtn = document.createElement('a');
+                        downloadBtn.href = fileURL;
+                        downloadBtn.download = file.name;
+                        downloadBtn.textContent = '⬇️ Descargar';
+                        downloadBtn.style.cursor = 'pointer';
+                        container.appendChild(downloadBtn);
+
+                        // Botón eliminar
+                        const deleteBtn = document.createElement('button');
+                        deleteBtn.textContent = '❌';
+                        deleteBtn.style.cursor = 'pointer';
+                        deleteBtn.addEventListener('click', () => {
+                              preview.innerHTML = '';
+                              fileInput.value = ''; // limpiar input
+                              URL.revokeObjectURL(fileURL); // liberar memoria
+                        });
+                        container.appendChild(deleteBtn);
+
+                        preview.appendChild(container);
+                        });
+
+
+
             /* Generar PDF */
             function generate() {
 
@@ -250,6 +312,10 @@ switch (user) {
                   document.getElementById("Description").value = ''
                   document.getElementById("Observations").value = ''
                   document.getElementById("TypeReport").value = ''
+                  document.getElementById("status").value = ''
+                  document.getElementById("code").value = ''
+                  preview.innerHTML = '';
+                  fileInput.value = ''; 
                   $('#Departament').selectpicker('refresh');
                   $('#TypeReport').selectpicker('refresh');
                   Id = 0
@@ -271,7 +337,8 @@ switch (user) {
                   var Observations = document.getElementById("Observations").value;
                   var NameReceive = document.getElementById("NameReceive").value;
                   var TypeReport = document.getElementById("TypeReport").value;
-                  var RealDate = new Date(document.getElementById("Date").value)
+                  var RealDate = new Date(document.getElementById("Date").value).toISOString();
+                  var status = document.getElementById("status").value;
 
                   /* Ordenando Date en Español */
                   var elem = DateG.split('-')
@@ -294,17 +361,26 @@ switch (user) {
                         switch (Id, true) {
                               case Id == null || Id == 0:
 
+                              const Informe = new FormData();
+                              Informe.append("Date", DateG);
+                              Informe.append("RealDate", RealDate);
+                              Informe.append("Name", Name);
+                              Informe.append("Job", Job);
+                              Informe.append("Description", Description);
+                              Informe.append("Departament", Departament);
+                              Informe.append("Observations", Observations);
+                              Informe.append("NameReceive", NameReceive);
+                              Informe.append("TypeReport", TypeReport);
+                              Informe.append("Status", status);
+                              // Aquí agregamos el archivo
+                              Informe.append("File", fileInput.files[0]); 
+
+
                                     /* Crear Usuario */
-                                    axios.post(`${url}/Report/Post`, {
-                                          Date: DateG,
-                                          RealDate: RealDate,
-                                          Name: Name,
-                                          Job: Job,
-                                          Description: Description,
-                                          Departament: Departament,
-                                          Observations: Observations,
-                                          NameReceive: NameReceive,
-                                          TypeReport: TypeReport
+                                    axios.post(`${url}/Report/Post`,Informe, {
+                                         headers: {
+                                    "Content-Type": "multipart/form-data"
+                                    }
                                     }).then(function (response) {
                                           var ReportID = response.data
 
