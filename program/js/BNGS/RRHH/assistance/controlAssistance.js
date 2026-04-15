@@ -6,7 +6,7 @@ switch (user) {
         security()
         Departament()
 
-        function Get() {
+         function Get() {
             axios.get(`${url}/Assistance/GetAll`, {
                 responseType: 'json'
             })
@@ -25,8 +25,40 @@ switch (user) {
                             { data: 'dateExit' },
                             { data: 'dateType' },
                             { data: 'note' },
+                            { data: 'totalTime' },
+
                         ],
-                        dom: 'Bfrtip',
+                         aLengthMenu: [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
+                       
+                       
+
+                        //Cambiando el Lenguaje por defecto a Español
+                        language: {
+                                                "sProcessing": "Procesando...",
+                                                "sLengthMenu": "Mostrar _MENU_ registros",
+                                                "sZeroRecords": "No se encontraron resultados",
+                                                "sEmptyTable": "Ningún dato disponible en esta tabla",
+                                                "sInfo": "_START_ al _END_ de _TOTAL_ registros",
+                                                "sInfoEmpty": "",
+                                                "sInfoFiltered": "(filtrado de _MAX_ registros)",
+                                                "sInfoPostFix": "",
+                                                "sSearch": "Buscar:",
+                                                "sUrl": "",
+                                                "sInfoThousands": ",",
+                                                "sLoadingRecords": "Cargando...",
+                                                "oPaginate": {
+                                                      "sFirst": "Primero",
+                                                      "sLast": "Último",
+                                                      "sNext": ">",
+                                                      "sPrevious": "<"
+                                                },
+                                                "oAria": {
+                                                      "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                                                      "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                                                }
+
+                                          },
+                         dom: 'Blfrtip',
                             buttons: [
                                 {
                                     extend: 'excelHtml5',
@@ -37,34 +69,6 @@ switch (user) {
 
                         "order": [[0, "desc"]],
 
-                        aLengthMenu: [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
-
-                        //Cambiando el Lenguaje por defecto a Español
-                        language: {
-                            "sProcessing": "Procesando...",
-                            "sLengthMenu": "Mostrar _MENU_ registros",
-                            "sZeroRecords": "No se encontraron resultados",
-                            "sEmptyTable": "Ningún dato disponible en esta tabla",
-                            "sInfo": "_START_ al _END_ de _TOTAL_ registros",
-                            "sInfoEmpty": "",
-                            "sInfoFiltered": "(filtrado de _MAX_ registros)",
-                            "sInfoPostFix": "",
-                            "sSearch": "Buscar:",
-                            "sUrl": "",
-                            "sInfoThousands": ",",
-                            "sLoadingRecords": "Cargando...",
-                            "oPaginate": {
-                                "sFirst": "Primero",
-                                "sLast": "Último",
-                                "sNext": ">",
-                                "sPrevious": "<"
-                            },
-                            "oAria": {
-                                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
-                                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
-                            }
-
-                        }
                     })
                 })
                 .catch(function (error) {
