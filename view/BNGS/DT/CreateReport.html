@@ -217,9 +217,12 @@
                                             <div class="form-group col-md-3">
                                                 <div class="form-group">
                                                     <label>Departamento</label>
-                                                    <input type="text" class="form-control" id="Departament"
-                                                        placeholder="Ingrese el Departamento">
-                                                </div>
+                                                     <select class="form-control" id="Departament">
+                                                    <option value="All">Seleccionar el
+                                                        Departamento</option>
+                                                </select>
+                                                 </div>
+                                                    
 
                                             </div>
 
@@ -342,6 +345,8 @@
                                 <table id="table" class="table table-striped table-bordered" style="width: 100%;">
                                     <thead>
                                         <tr>
+                                            <th scope="col" style="width: 9%;">Codigo</th>
+                                            <th scope="col" style="width: 9%;">Estatus</th>
                                             <th scope="col" style="width: 9%;">Fecha</th>
                                             <th scope="col " style="width: 25%;">Nombres</th>
                                             <th scope="col">Descripción</th>

@@ -4,6 +4,7 @@ switch (user) {
             break;
       default:
             security()
+             departaments();
 
             //Id para Edición Código
             var Id = 0;
@@ -22,7 +23,7 @@ switch (user) {
                                           .appendTo('#table thead'); */
 
                                     var table = $('#table').DataTable({
-                                          orderCellsTop: true,
+                                        
                                           fixedHeader: true,
                                           initComplete: function () {
                                                 var api = this.api();
@@ -80,6 +81,8 @@ switch (user) {
 
                                           //Columnas de las tablas
                                           columns: [
+                                                { data: 'code' },
+                                                { data: 'status' },
                                                 { data: 'date' },
                                                 { data: 'name' },
                                                 { data: 'description' },
@@ -90,6 +93,7 @@ switch (user) {
                                                 { data: 'typeReport' },
 
                                           ],
+                                          order: [],
 
                                           aLengthMenu: [[25, 50, 100, -1], [25, 50, 100, "Todos"]],
 
@@ -138,6 +142,9 @@ switch (user) {
                                           document.getElementById("Description").value = data.description
                                           document.getElementById("Observations").value = data.observations
                                           document.getElementById("TypeReport").value = data.typeReport
+                                          document.getElementById("NameReceive").value = data.nameReceive
+                                          document.getElementById("code").value = data.code
+                                          document.getElementById("status").value = data.status
                                           Id = data.id
 
                                           //Mensaje Emergente de Datos Seleccionados
@@ -314,6 +321,7 @@ switch (user) {
                   document.getElementById("TypeReport").value = ''
                   document.getElementById("status").value = ''
                   document.getElementById("code").value = ''
+                  document.getElementById("NameReceive").value = ''
                   preview.innerHTML = '';
                   fileInput.value = ''; 
                   $('#Departament').selectpicker('refresh');
@@ -502,6 +510,34 @@ switch (user) {
 
                         }
                   }
+            }
+
+             function departaments() {
+                  var select = document.getElementById("Departament");
+                  axios.get(`${url}/Departament/GetAll`, {
+                        responseType: 'json'
+                  })
+                        .then(function (res) {
+                              var data = res.data;
+                              for (var i = 0; i < data.length; i++) {
+                                    var opt = data[i].name
+                                    var option = document.createElement("option");
+                                    option.textContent = opt;
+                                    option.value = opt;
+                                    select.appendChild(option);
+                              }
+                              $('#Departament').selectpicker('refresh');
+                        })
+                        .catch(function (error) {
+                              if (error.response) {
+                                    swal({
+                                          title: "Error de Connection",
+                                          text: "Contactarse con Mesa de Ayuda",
+                                          icon: "error",
+                                    });
+                              }
+                        });
+
             }
 
             // Actualiza la Tabla 
